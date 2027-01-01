@@ -13,7 +13,7 @@ Player::Player(Vector2 position, std::vector<Tile> &tiles):
 void Player::update() {
     
     addressInput();
-    // applyGravity();
+    applyGravity();
     move();
 
     draw();
@@ -88,15 +88,15 @@ void Player::addressInput() {
 
     cameraMovement = {0, 0};
     velocity.x = 0;
-    velocity.y = 0;
+    // velocity.y = 0;
 
     if(getInputDipper().goingLeft)
         velocity.x = -PLAYER_SPEED;
     if(getInputDipper().goingRight)
         velocity.x = PLAYER_SPEED;
 
-    if(IsKeyDown(KEY_S))
-        velocity.y = -PLAYER_JUMP_SPEED;
+    // if(IsKeyDown(KEY_S))
+    //     velocity.y = -PLAYER_JUMP_SPEED;
 
     bool isOnGround = false;
 
@@ -111,7 +111,7 @@ void Player::addressInput() {
         }
     }
 
-    if(getInputDipper().isJumping)
+    if(getInputDipper().isJumping && isOnGround)
         velocity.y = PLAYER_JUMP_SPEED;
 }
 

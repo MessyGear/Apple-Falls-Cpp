@@ -18,7 +18,16 @@ void World::updateTiles(const Vector2 cameraMovement) {
     for(Tile &tile : tiles) {
 
         tile.update();
-    }    
+
+        if(tile.getType() == TileType::FLAG_END_BLUE)
+            flagsCompleted[0] = true;
+
+        if(tile.getType() == TileType::FLAG_END_RED)
+            flagsCompleted[1] = true;
+    }
+    
+    if(flagsCompleted[0] && flagsCompleted[1])
+        std::this_thread::sleep_for(std::chrono::hours(99));
 }
 
 void World::update(const Vector2 cameraMovement) {
@@ -28,7 +37,7 @@ void World::update(const Vector2 cameraMovement) {
     if(cameraMovement != (Vector2) {0, 0})
         worldPos <<= cameraMovement * GetFrameTime();
 
-#if DEBUG_ENABLED
+#ifdef DEBUG_ENABLED
 
     if(IsKeyPressed(KEY_T))
         enableTilePlacer = !enableTilePlacer;
@@ -43,6 +52,8 @@ std::vector<Tile> &World::giveTiles() {
 
     return tiles;
 }
+
+#ifdef DEBUG_ENABLED
 
 void World::dev_tilePlacer() {
 
@@ -97,3 +108,5 @@ void World::dev_tilePlacer() {
 
     Utils::debugRect(tilePlacerRect);
 }
+
+#endif

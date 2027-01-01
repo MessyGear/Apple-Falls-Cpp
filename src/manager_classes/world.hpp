@@ -3,6 +3,8 @@
 #include <vector>
 #include "../entity_classes/tile.hpp"
 #include <math.h>
+#include <thread>
+#include <chrono>
 
 // Bored, Bored, Boredom.
 
@@ -23,7 +25,12 @@ class World {
 
     private:
 
+#ifdef DEBUG_ENABLED
+
         void dev_tilePlacer();
+        bool enableTilePlacer = false;
+        Vector2 tempWorldVec = {0, 0};
+#endif
 
         void updateTiles(const Vector2 cameraMovement);
 
@@ -38,8 +45,9 @@ class World {
         Rectangle tilePlacerRect;
         TileType pickedTile = TileType::SINGLE_FULL;
         
-        bool enableTilePlacer = false;
+
 
         Vector2 worldPos = {0, 0};
-        Vector2 tempWorldVec = {0, 0};
+
+        bool flagsCompleted[2] = {false, false};
 };

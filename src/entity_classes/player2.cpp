@@ -136,10 +136,7 @@ void Player2::applyGravity() {
     if(!CheckCollisionRecs(hitBox, Utils::getScreenRect()))
         resetPosition();
 
-    if(object.y + object.height <= GetScreenHeight() - 100)
-        velocity.y += GRAVITY * GetFrameTime();
-    else
-        velocity.y = 0;
+    velocity.y += GRAVITY * GetFrameTime();
 
     print(velocity.y);
 }
@@ -169,12 +166,12 @@ void Player2::collisionX() {
             continue;
 
 
-
         if(CheckCollisionRecs(hitBox, it->getHitBox())) {
 
             if(it->getType() == TileType::FLAG_GREEN && capturedFlag == false) {
 
-                it->setFlagCaptured(TileType::FLAG_END_BLUE);
+                it->setFlagCaptured(TileType::FLAG_END_RED);
+                capturedFlag = true;
                 continue;
             }
 

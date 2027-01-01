@@ -13,7 +13,7 @@ Player::Player(Vector2 position, std::vector<Tile> &tiles):
 void Player::update() {
     
     addressInput();
-    applyGravity();
+    // applyGravity();
     move();
 
     draw();
@@ -88,11 +88,15 @@ void Player::addressInput() {
 
     cameraMovement = {0, 0};
     velocity.x = 0;
+    velocity.y = 0;
 
     if(getInputDipper().goingLeft)
         velocity.x = -PLAYER_SPEED;
     if(getInputDipper().goingRight)
         velocity.x = PLAYER_SPEED;
+
+    if(IsKeyDown(KEY_S))
+        velocity.y = -PLAYER_JUMP_SPEED;
 
     bool isOnGround = false;
 
@@ -107,7 +111,7 @@ void Player::addressInput() {
         }
     }
 
-    if(getInputDipper().isJumping && isOnGround)
+    if(getInputDipper().isJumping)
         velocity.y = PLAYER_JUMP_SPEED;
 }
 
@@ -126,10 +130,7 @@ void Player::handleDirection() {
 
 void Player::applyGravity() {
 
-    if(object.y + object.height <= GetScreenHeight() - 100)
-        velocity.y += GRAVITY * GetFrameTime();
-    else
-        velocity.y = 0;
+    velocity.y += GRAVITY * GetFrameTime();
 }
 
 void Player::updateHitBox() {
@@ -157,12 +158,12 @@ void Player::collisionX() {
             continue;
 
 
-
         if(CheckCollisionRecs(hitBox, it->getHitBox())) {
 
             if(it->getType() == TileType::FLAG_GREEN && capturedFlag == false) {
 
                 it->setFlagCaptured(TileType::FLAG_END_BLUE);
+                capturedFlag = true;
                 continue;
             }
 
@@ -207,6 +208,7 @@ void Player::collisionY() {
             if(it->getType() == TileType::FLAG_GREEN && capturedFlag == false) {
 
                 it->setFlagCaptured(TileType::FLAG_END_BLUE);
+                capturedFlag = true;
                 continue;
             }
 

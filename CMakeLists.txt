@@ -45,6 +45,13 @@ SOURCE_FILES
 add_executable(Apple_Falls ${SOURCE_FILES})
 target_link_libraries(Apple_Falls raylib nlohmann_json::nlohmann_json)
 
+target_compile_definitions(
+
+    Apple_Falls PUBLIC 
+    $<$<CONFIG:Debug>:DEBUG_ENABLED>
+    $<$<CONFIG:RelWithDebInfo>:DEBUG_ENABLED>
+)
+
 if(WIN32)
 
     target_sources(Apple_Falls PRIVATE windows/app.rc)
@@ -56,10 +63,7 @@ endif()
 
 target_compile_definitions(Apple_Falls PUBLIC $<$<CONFIG:Debug>:DEBUG_ENABLED>)
 
-if("${PLATFORM}" STREQUAL "Web")
 
-    message(SEND_ERROR "Do not build in this project in the Web as it doesn't work!")
-endif()
 
 if(APPLE)
 
